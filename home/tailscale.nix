@@ -1,32 +1,14 @@
 {
-  pkgs,
   ...
 }:
 {
-  home = {
-    packages = with pkgs; [
-      tailscale-systray
-    ];
-  };
   programs.zsh.shellAliases = {
     tailscale = "sudo tailscale";
   };
-  systemd.user.services.tailscale-systray = {
-    Unit = {
-      Description = "Tailscale System Tray";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-
-    Service = {
-      ExecStart = "${pkgs.tailscale}/bin/tailscale systray";
-      Restart = "on-failure";
-      RestartSec = 3;
-    };
-
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
+  services.tailscale-systray.enable = true;
+  # Keep the restart behavior the module's unit doesn't set.
+  systemd.user.services.tailscale-systray.Service = {
+    Restart = "on-failure";
+    RestartSec = 3;
   };
-
 }
