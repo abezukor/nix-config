@@ -1,8 +1,11 @@
 { pkgs, pkgs-unstable, ... }:
+let
+  slack = pkgs-unstable.slack;
+in
 {
   home = {
     packages = with pkgs; [
-      pkgs-unstable.slack
+      slack
       # For remote desktop (e.g macmatic)
       kdePackages.krdc
     ];
@@ -46,6 +49,12 @@
     stateVersion = "25.05";
   };
   nixpkgs.config.allowUnfree = true;
+
+  # Start Slack on login (KDE honors XDG autostart entries).
+  xdg.autostart = {
+    enable = true;
+    entries = [ "${slack}/share/applications/slack.desktop" ];
+  };
 
   programs.git.settings.user.email = "abe@maticrobots.com";
 
