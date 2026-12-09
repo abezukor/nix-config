@@ -129,8 +129,22 @@
   };
 
   # Port: no address of its own, just bound into the bridge.
+  #
+  # The bridge uplink is a USB RTL8153 adapter because the onboard X550 port
+  # (enp66s0f1) can no longer negotiate gigabit -- it links at 100M on every
+  # cable/switch port, and its sibling port is already dead. The onboard port
+  # is deliberately NOT bridged: with STP off, two uplinks to the same LAN
+  # would form a loop and broadcast-storm the network.
+  #
+  # Matched by MAC rather than name because the predictable name encodes the
+  # USB port/hub path (enp4s0f3u2u4) and changes if the adapter is moved.
   systemd.network.networks."10-lan" = {
-    matchConfig.Name = "enp66s0f1";
+    # Type=ether keeps this from ever matching br0 itself should the bridge
+    # inherit the port's MAC.
+    matchConfig = {
+      MACAddress = "00:e0:4c:68:00:9e";
+      Type = "ether";
+    };
     networkConfig.Bridge = "br0";
     linkConfig.RequiredForOnline = "enslaved";
   };
