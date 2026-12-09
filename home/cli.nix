@@ -24,7 +24,6 @@ in
   home = {
     packages = with pkgs; [
       zsh
-      htop
       eza
       nixd
       nixfmt
@@ -152,9 +151,28 @@ in
     };
   };
 
-  programs.htop.settings = {
-    hide_kernel_threads = true;
-    hide_userland_threads = true;
+  programs.htop = {
+    enable = true;
+    settings = {
+      hide_kernel_threads = true;
+      hide_userland_threads = true;
+      tree_view = true;
+      fields = with config.lib.htop.fields; [
+        PID
+        USER
+        PRIORITY
+        NICE
+        M_SIZE
+        M_RESIDENT
+        M_SHARE
+        STATE
+        PERCENT_CPU
+        PERCENT_MEM
+        TIME
+        STARTTIME
+        COMM
+      ];
+    };
   };
 
   programs.git = {
