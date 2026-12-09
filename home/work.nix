@@ -6,6 +6,7 @@ in
   home = {
     packages = with pkgs; [
       slack
+      bitwarden-desktop
       # For remote desktop (e.g macmatic)
       kdePackages.krdc
     ];
