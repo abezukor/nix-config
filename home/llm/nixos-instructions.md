@@ -25,5 +25,13 @@ If `.envrc` exists, the shell is cached by direnv — but the direnv hook does n
 
 Fall back to `nix-shell -p <pkg>` only when the tool does not belong to the project. If you find you need an ad-hoc devshell repeatedly, make a flake.nix and direnv in a subfolder of /tmp.
 
+## Sandbox
+
+Some commands fail inside the Bash sandbox for reasons unrelated to what they do. Run them outside it:
+
+- `gh`: reads its token from the keyring, which the sandbox hides, so it fails with a false `HTTP 401`.
+- `git fetch`/`push`/`pull` over ssh: ssh rejects `~/.ssh/config` with "Bad owner or permissions".
+- `git rebase`/`checkout`/`switch` in repos that track files under `.claude/`: the sandbox keeps those read-only, so the checkout fails halfway and leaves a half-checked-out tree. If one already failed sandboxed, abort it and remove the untracked leftovers before rerunning.
+
 # AWS
 When AWS login is needed, try using the pre-configured AWS profiles. Let the user know if they need to run `aws sso login` to re-authenticate.
