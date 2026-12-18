@@ -112,6 +112,7 @@ in
         path = lib.getExe pkgs-unstable.nodejs_22;
         npm_path = lib.getExe' pkgs-unstable.nodejs_22 "npm";
       };
+      use_podman = true;
     };
   };
 }
